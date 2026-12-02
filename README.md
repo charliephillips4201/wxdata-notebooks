@@ -89,7 +89,7 @@ inline; exported files go to `data_outputs/`.
 
 | Folder | Contents and purpose |
 |---|---|
-| [data_inputs/examples/](data_inputs/examples/) | Selected wxdata products: BA and state-level weather, load, wind/solar capacity factors, scenario metrics, and stress-event results. |
+| [data_inputs/examples/](data_inputs/examples/) | Selected BA and state-level weather, load, wind/solar capacity factors, scenario metrics, and stress-event results. |
 | [data_inputs/eia860/](data_inputs/eia860/) | EIA-860 generator records, weather-grid mappings, and fleet-specific capacity-factor references. |
 | [data_inputs/load_actuals/](data_inputs/load_actuals/) and [data_inputs/renewable_actuals/](data_inputs/renewable_actuals/) | Observed EIA-930 electricity demand and wind/solar generation used for model training and validation. |
 | [data_inputs/county_weather/](data_inputs/county_weather/) | County populations, county-to-BA service territory mappings, and lat/lon used for county-level weather data downloads. |
@@ -99,12 +99,7 @@ inline; exported files go to `data_outputs/`.
 | [manifests/](manifests/) | Sample-file provenance and checksums, fleet capacities, scenario metadata, and peak-load summaries. |
 | [data_outputs/](data_outputs/) | Figures, tables, model results, and caches generated locally when notebooks run. |
 
-The `data_inputs/examples/` folder contains **94 precomputed sample files** (86 historical files and 8 TaiESM1 files, totaling approximately **457 MB**)
-These totals exclude the other supporting inputs listed above. 
-
-These files are a sample from the full Zenodo dataset. For their coverage,
-source paths, notebook consumers, and checksums, see the
-[input manifest](manifests/notebook_inputs.csv).
+The `data_inputs/examples/` folder contains **94 precomputed sample files** (86 historical files and 8 TaiESM1 files, totaling approximately **457 MB**). These files are a sample from the full Zenodo dataset. For their coverage, source paths, notebook consumers, and checksums, see the [input manifest](manifests/notebook_inputs.csv).
 
 
 ### Full dataset on Zenodo
@@ -125,7 +120,7 @@ capacities, peak loads and dates, and † markers identifying bundled GitHub exa
 
 ### HSDS and external data access
 
-Some data-flow stages use National Lab of Rockies Highly Scalable Data Service **HSDS** to read WTK, NSRDB, BCHRRR, and SUP3RCC data. County-point selection and EIA-860 regridding use it for grid matching; county-weather and site-weather downloads use it when compatible local caches are unavailable.
+Some data-flow stages use National Lab of Rockies' Highly Scalable Data Service **HSDS** to read WTK, NSRDB, BCHRRR, and SUP3RCC data. County-point selection and EIA-860 regridding use it for grid matching; county-weather and site-weather downloads use it when compatible local caches are unavailable.
 
 The notebooks currently expect a local HSDS service at
 `http://localhost:5101`, configured to access the `nrel-pds-hsds` bucket.
@@ -144,13 +139,9 @@ Instructions for setting up a local HSDS server can be found here: https://web.a
   with weather.
 
 - **Time alignment:** Align hourly data by UTC timestamp. Historical load and
-  weather include February 29; renewable capacity factors and combined
-  historical scenario metrics omit it. TaiESM1 uses a no-leap calendar and
-  supports statistical climate comparisons rather than matching individual
-  observed weather events.
+  weather include February 29. Because reV requires a 8760-hr timeseries, renewable capacity factors and combined historical scenario metrics omit February 29.
 
-- **Pooling:** Regional capacity factors are capacity-weighted. Pooling does
-  not simulate transmission or dispatch constraints. Total MISO, its subregions,
+- **Pooling:** Pooling: Wind and solar capacity factors are averaged across BAs using their respective nameplate capacities as weights. Total MISO, its subregions,
   and overlapping pools represent alternative groupings and should not be
   added together.
 
@@ -174,7 +165,7 @@ Sources include EIA-860/930 (fleet and observations), WTK/BC-HRRR/NSRDB and
 Sup3rCC/TaiESM1 (weather), TELL (load), reV/PySAM (renewables), Census/TIGER
 (population and geography), and GCAM-USA (demand pathways). Retain the
 [EIA attribution](https://www.eia.gov/about/copyrights_reuse.php),
-[weather-source notices](https://www.nrel.gov/disclaimer.html),
+[weather-source notices](https://www.nlr.gov/disclaimer.html),
 [Census research](https://www.census.gov/topics/research/research-transparency-public-access/policy.html)
 and [policy notices](https://www.census.gov/about/policies.html), and
 [GCAM-USA attribution](https://github.com/JGCRI/gcam-doc/blob/gh-pages/gcam-usa.md).
